@@ -2,7 +2,16 @@
 Playing around with GIS data to 'find' MH370.
 
 ## requirements
-Linux (or WSL), Python, `ncview`, GIS software
+Linux (or WSL), `uv`, Python, `ncview`, GIS software
+
+```bash
+# uv
+curl -LsSf https://astral.sh/uv/install.sh | sh
+# python
+uv python install 3.12
+# ncview
+sudo apt install ncview
+```
 
 ## data sources
 **METEOSAT-7 "MVIRI Level 1.5 Climate Data Record Release 2 - MFG - 57 degree"**
