@@ -1,2 +1,32 @@
 # tx_mh370_research
 Playing around with GIS data to 'find' MH370.
+
+## requirements
+Linux (or WSL), Python, `ncview`, GIS software
+
+## data sources
+**METEOSAT-7 "MVIRI Level 1.5 Climate Data Record Release 2 - MFG - 57 degree"**
+
+Product link: https://data.eumetsat.int/product/EO:EUM:DAT:0881
+
+March 7th 2014 link (requires EUMETSAT login + free data license to download): https://data.eumetsat.int/data/map/EO:EUM:DAT:0881?start=2014-03-07T18:00:00.000Z&end=2014-03-07T23:54:00.000Z&facets=sat%7CMETEOSAT7&sort=start,time,0
+
+Datasets:
+```bash
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403080000_201403080030_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072330_201403080000_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072300_201403072330_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072230_201403072300_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072200_201403072230_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072130_201403072200_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403071830_201403071900_0200
+eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403071800_201403071830_0200
+```
+
+**SUOMI NPP "VIIRS/NPP Day/Night Band 6-Min L1B Swath 750 m"**
+
+Product link: https://www.earthdata.nasa.gov/data/catalog/laads-vnp02dnb-2
+
+March 7th 2014 link: https://search.earthdata.nasa.gov/search/granules?p=C2105091380-LAADS&pg[0][v]=f&pg[0][gsk]=-start_date&sb[0]=92.88022%2C2.23949%2C103.96627%2C8.16488&qt=2014-03-07T00%3A00%3A00.000Z%2C2014-03-07T23%3A59%3A59.999Z&fi=VIIRS&fpj=Suomi-NPP&lat=5.192588212820651&long=96.76011216924792&zoom=6.253000607899035
+
+Dataset: `VNP02DNB.A2014066.1854.002.2021021045509.nc`
