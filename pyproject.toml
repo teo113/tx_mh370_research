@@ -1,0 +1,10 @@
+[project]
+name = "tx-mh370-research"
+version = "0.1.0"
+description = "Playing around with GIS data to 'find' MH370."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "eumdac>=4.0.0",
+    "requests>=2.34.2",
+]

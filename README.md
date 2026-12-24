@@ -5,10 +5,11 @@ Playing around with GIS data to 'find' MH370.
 Linux (or WSL), `uv`, Python, `ncview`, GIS software
 
 ```bash
-# uv
+# uv (may need to restart terminal after install)
 curl -LsSf https://astral.sh/uv/install.sh | sh
-# python
-uv python install 3.12
+# setup, including python
+uv sync
+cp .env.example .env
 # ncview
 sudo apt install ncview
 ```
@@ -22,14 +23,18 @@ March 7th 2014 link (requires EUMETSAT login + free data license to download): h
 
 Datasets:
 ```bash
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403080000_201403080030_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072330_201403080000_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072300_201403072330_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072230_201403072300_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072200_201403072230_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072130_201403072200_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403071830_201403071900_0200
-eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403071800_201403071830_0200
+# auth first
+uv run --env-file .env eumdac auth
+
+# download to data dir
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403080000_201403080030_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072330_201403080000_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072300_201403072330_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072230_201403072300_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072200_201403072230_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403072130_201403072200_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403071830_201403071900_0200 -o data/METEOSAT7
+uv run --env-file .env eumdac download --collection EO:EUM:DAT:0881 --product MVIRI_FCDR-EASY_L15_MET7-E5700_201403071800_201403071830_0200 -o data/METEOSAT7
 ```
 
 **SUOMI NPP "VIIRS/NPP Day/Night Band 6-Min L1B Swath 750 m"**
