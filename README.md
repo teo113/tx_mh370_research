@@ -1,6 +1,8 @@
 # tx_mh370_research
 Playing around with GIS data to 'find' MH370.
 
+<img width="1041" height="816" alt="mh370-qgis" src="https://github.com/user-attachments/assets/475a7576-5788-4884-83f3-fa04d8118778" />
+
 ## goals
 the aim of this repo is to allow for programmatic search and download of satellite imagery from open data portals in order to identify direct or indirect signals of flight MH370 (reg: 9M-MRO). We can use Python to interact with portals such as NASA's EARTHDATA (using `earthaccess`: https://earthaccess.readthedocs.io/en/stable/) and EUMETSAT (using `eumdac`: https://user.eumetsat.int/resources/user-guides/eumetsat-data-access-client-eumdac-guide).
 
