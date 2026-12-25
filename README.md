@@ -1,6 +1,20 @@
 # tx_mh370_research
 Playing around with GIS data to 'find' MH370.
 
+## goals
+the aim of this repo is to allow for programmatic search and download of satellite imagery from open data portals in order to identify direct or indirect signals of flight MH370 (reg: 9M-MRO). We can use Python to interact with portals such as NASA's EARTHDATA (using `earthaccess`: https://earthaccess.readthedocs.io/en/stable/) and EUMETSAT (using `eumdac`: https://user.eumetsat.int/resources/user-guides/eumetsat-data-access-client-eumdac-guide).
+
+The constraints on the data search are below:
+
+Spatial - a fan-shaped polygon that tapers outwards towards the south, drawn between:
+* Northernmost point: last military radar contact near: 6.59N, 96.34E
+* Southernmost point: approx 7th arc maximum fuel range limit of a Boeing 777: -41S, 85E
+* approx wkt geometry: `POLYGON ((97 7, 94 8, 84 -42, 102 -31, 108 -17, 99 -12, 95 -1, 97 7))`
+
+Temporal (all UTC):
+* 2014-03-07 18:22:12.000Z (start. last military radar contact)
+* 2014-03-08 00:19:29.000Z (end. 7th arc log-on request, initiated by aircraft. assumed to have been triggered by 2nd engine flaming-out / fuel exhaustion, & plane in descent)
+
 ## requirements
 Linux (or WSL), `uv`, Python, `ncview`, GIS software
 
